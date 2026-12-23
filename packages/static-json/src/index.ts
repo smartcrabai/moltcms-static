@@ -186,7 +186,9 @@ export async function syncProjection(
 		cycleComplete = false;
 	};
 	await startCycle();
+	// The handlers below can run before this assignment, so they need `undefined`.
 	let stream: ServerSyncStream | undefined;
+	// eslint-disable-next-line prefer-const
 	stream = openServerSyncStream<DeliveryItem>(
 		options.syncUrl,
 		{
@@ -281,6 +283,7 @@ async function applyChange(
 			if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
 			throw new Error(
 				`Schema ${item.content_type}@${item.schema_version} was not delivered before content ${item.id}`,
+				{ cause: error },
 			);
 		}
 	}
@@ -340,7 +343,8 @@ async function acquireLock(
 				alive = (probe as NodeJS.ErrnoException).code !== "ESRCH";
 			}
 		}
-		if (!stale || alive) throw new Error(`Sync lock is held at ${path}`);
+		if (!stale || alive)
+			throw new Error(`Sync lock is held at ${path}`, { cause: error });
 		await rm(path);
 		return acquireLock(directory, staleMilliseconds);
 	}

@@ -16,7 +16,7 @@
 		}
 	},
 	"scripts": {
-		"build": "tsc -p tsconfig.build.json",
+		"build": "bun build ./src/index.ts --no-bundle --target node --outdir dist --dts",
 		"prepublishOnly": "bun run build"
 	},
 	"publishConfig": {

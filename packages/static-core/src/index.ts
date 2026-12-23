@@ -503,11 +503,7 @@ export interface SitemapRoute {
 	path: string;
 }
 export type RouteDefinition =
-	| ItemRoute
-	| QueryRoute
-	| SingletonRoute
-	| FeedRoute
-	| SitemapRoute;
+	ItemRoute | QueryRoute | SingletonRoute | FeedRoute | SitemapRoute;
 export const itemRoute = (options: Omit<ItemRoute, "kind">): ItemRoute => ({
 	kind: "item",
 	...options,

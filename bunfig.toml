@@ -1,0 +1,10 @@
+[fmt]
+useTabs = true
+ignorePatterns = [
+  # Distributed by Terraform
+  "renovate.json5",
+  # Not formatted before either
+  "**/*.md",
+  "**/*.yml",
+  "**/*.toml",
+]

@@ -92,7 +92,7 @@
         "@moltcms/static-core": "^0.1.0",
       },
       "peerDependencies": {
-        "rollup": "^4.0.0",
+        "rollup": "^4.0.0 || ^5.0.0",
       },
     },
     "packages/static-vite": {

@@ -38,6 +38,6 @@
 	},
 	"dependencies": {
 		"@moltcms/static-core": "^0.1.0",
-		"hono": "^4.11.7"
+		"hono": "^5.0.0"
 	}
 }
